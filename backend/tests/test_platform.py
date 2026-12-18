@@ -373,6 +373,61 @@ def test_publishing_validation_rules(client: TestClient) -> None:
     assert unpub.status_code == 200
     assert unpub.json()["is_published"] is False
 
+    # 4. Incomplete draft with empty question/option text can be saved, but not published
+    draft = client.post(
+        "/api/tests",
+        headers={"Authorization": f"Bearer {token}"},
+        json={
+            "title": "Work in Progress Draft",
+            "questions": [
+                {
+                    "question_text": "",
+                    "question_type": "single_choice",
+                    "options": [{"id": "o1", "text": ""}, {"id": "o2", "text": ""}],
+                    "correct_answers": ["o1"],
+                }
+            ],
+        },
+    )
+    assert draft.status_code == 201
+    draft_pub = client.post(
+        f"/api/tests/{draft.json()['id']}/publish",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert draft_pub.status_code == 400
+
+    # 5. Published test cannot be corrupted via PUT update
+    repub = client.post(
+        f"/api/tests/{t3['id']}/publish",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert repub.status_code == 200
+
+    bad_update = client.put(
+        f"/api/tests/{t3['id']}",
+        headers={"Authorization": f"Bearer {token}"},
+        json={"questions": []},
+    )
+    assert bad_update.status_code == 400
+    assert "at least one question" in bad_update.json()["detail"]
+
+    bad_opt_update = client.put(
+        f"/api/tests/{t3['id']}",
+        headers={"Authorization": f"Bearer {token}"},
+        json={
+            "questions": [
+                {
+                    "question_text": "Valid question?",
+                    "question_type": "single_choice",
+                    "options": [{"id": "o1", "text": "   "}, {"id": "o2", "text": "Opt 2"}],
+                    "correct_answers": ["o1"],
+                }
+            ]
+        },
+    )
+    assert bad_opt_update.status_code == 400
+    assert "Option #1 text cannot be empty" in bad_opt_update.json()["detail"]
+
 
 def test_password_change(client: TestClient) -> None:
     reg = client.post(
@@ -576,3 +631,21 @@ def test_multiple_choice_scoring_edge_cases(client: TestClient) -> None:
     assert sub3["score"] == 1
     assert sub3["percentage"] == 100.0
     assert sub3["passed"] is True
+
+
+def test_health_endpoints(client: TestClient) -> None:
+    res_root = client.get("/health")
+    assert res_root.status_code == 200
+    assert res_root.json() == {
+        "status": "ok",
+        "app": "QuizCraft",
+        "version": "1.0.0",
+    }
+
+    res_api = client.get("/api/health")
+    assert res_api.status_code == 200
+    assert res_api.json() == {
+        "status": "ok",
+        "app": "QuizCraft",
+        "version": "1.0.0",
+    }

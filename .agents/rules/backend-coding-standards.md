@@ -1,9 +1,7 @@
 ---
 description: Backend Python & FastAPI Coding Standards for QuizCraft
-globs: ["backend/**"]
-pathFilters: ["backend/**"]
-PathFilters: ["backend/**"]
-paths: ["backend/**"]
+trigger: glob
+globs: "backend/**"
 ---
 
 # Backend Coding Standards
@@ -42,7 +40,7 @@ These rules apply exclusively to all backend files and tasks within `backend/**`
 
 1. **Linter & Formatter (`ruff`)**:
    - `ruff check .` must pass with 0 errors and 0 warnings.
-   - `ruff format --check .` must pass (line length: 120, standard quote/indent style).
+   - `ruff format --check .` must pass (line length: 100, double quotes, space indent).
    - FastAPI dependency injection in router function signatures uses `B008` (configured as ignored).
 2. **Static Type Checker (`mypy`)**:
    - `mypy app` and `mypy tests` must pass with 0 errors.

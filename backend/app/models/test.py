@@ -23,12 +23,12 @@ class DifficultyLevel(str, Enum):
 
 class AnswerOption(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid4()))
-    text: str = Field(min_length=1, max_length=500)
+    text: str = Field(default="", max_length=500)
 
 
 class QuestionInput(BaseModel):
     id: str | None = None
-    question_text: str = Field(min_length=1, max_length=2000)
+    question_text: str = Field(default="", max_length=2000)
     question_type: QuestionType = QuestionType.SINGLE_CHOICE
     options: list[AnswerOption] = Field(default_factory=list)
     correct_answers: list[str] = Field(default_factory=list)  # list of option IDs

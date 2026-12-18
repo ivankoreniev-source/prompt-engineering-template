@@ -50,7 +50,7 @@ def detect_active_context(transcript_path: str) -> str | None:
         for _, args in reversed(recent_tools):
             target = (
                 (
-                    (args.get("TargetFile") or args.get("AbsolutePath") or "")
+                    (args.get("Path") or args.get("TargetFile") or args.get("AbsolutePath") or "")
                     + " "
                     + (args.get("CommandLine") or "")
                     + " "

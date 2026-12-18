@@ -1,48 +1,74 @@
 """
 Frontend Post-Tool Audit Hook
 Runs after a tool executes (PostToolUse).
-Audits frontend state only when a frontend tool has run:
-- Applies strictly to frontend files and tasks.
-- If the completed tool was for backend or other domains, returns immediately.
+- After source/config edits in frontend/, runs oxlint, prettier --check, and tsc -b.
 """
 
+from __future__ import annotations
+
 import json
+import shutil
+import subprocess
 import sys
+from pathlib import Path
+
+from _common import (
+    FILE_EDIT_TOOLS,
+    get_target_path,
+    get_tool_info,
+    is_domain_target,
+    read_payload,
+    resolve_root,
+)
+
+FRONTEND_TOOLS = ("npm", "vite", "oxlint", "tsc", "prettier")
+CHECKED_EXTENSIONS = (".ts", ".tsx", ".js", ".jsx", ".css", ".json")
 
 
-def is_frontend_target(args: dict) -> bool:
-    target_file = (args.get("TargetFile") or args.get("AbsolutePath") or "").replace("\\", "/")
-    cwd = (args.get("Cwd") or "").replace("\\", "/")
-    cmd = args.get("CommandLine") or ""
-
-    if target_file:
-        return "frontend/" in target_file.lower() or target_file.lower().startswith("frontend")
-    if cmd or cwd:
-        cmd_lower = cmd.lower()
-        cwd_lower = cwd.lower()
-        if "frontend" in cwd_lower or "frontend" in cmd_lower:
-            return True
-        if any(tool in cmd_lower for tool in ["npm", "vite", "oxlint", "tsc", "prettier"]):
-            return True
-    return False
+def _run_quality_checks(frontend_dir: Path) -> list[str]:
+    npm = shutil.which("npm") or "npm"
+    checks = [
+        ("oxlint", [npm, "run", "lint"]),
+        ("prettier", [npm, "run", "format:check"]),
+        ("tsc", [npm, "run", "typecheck"]),
+    ]
+    failures: list[str] = []
+    for label, cmd in checks:
+        proc = subprocess.run(
+            cmd,
+            cwd=frontend_dir,
+            capture_output=True,
+            text=True,
+            timeout=25,
+        )
+        if proc.returncode != 0:
+            output = (proc.stdout + "\n" + proc.stderr).strip()
+            failures.append(f"[{label}] {output}")
+    return failures
 
 
 def main() -> None:
-    try:
-        raw = sys.stdin.read()
-        payload = json.loads(raw) if raw.strip() else {}
-    except Exception:
-        payload = {}
+    payload = read_payload()
+    name, args = get_tool_info(payload)
 
-    tool_call = payload.get("toolCall", {})
-    args = tool_call.get("args", {}) or payload.get("tool_args", {})
-
-    # Scope check: Only audit if a frontend tool executed
-    if (tool_call or payload.get("tool_name")) and not is_frontend_target(args):
+    if (name or args) and not is_domain_target("frontend", args, FRONTEND_TOOLS):
         print(json.dumps({}))
         return
 
-    # Pass frontend audit
+    frontend_dir = resolve_root(payload) / "frontend"
+    target_file = get_target_path(args).lower()
+    if (
+        name in FILE_EDIT_TOOLS
+        and target_file.endswith(CHECKED_EXTENSIONS)
+        and "node_modules/" not in target_file
+        and "/dist/" not in target_file
+    ):
+        failures = _run_quality_checks(frontend_dir)
+        if failures:
+            print("\n".join(failures), file=sys.stderr)
+            print(json.dumps({}))
+            sys.exit(1)
+
     print(json.dumps({}))
 
 

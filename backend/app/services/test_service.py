@@ -100,6 +100,9 @@ class TestService:
         if dto.questions is not None:
             test.questions = self._convert_questions(dto.questions)
 
+        if test.is_published:
+            self.validate_for_publishing(test)
+
         test.updated_at = _utc_now()
         saved = self._test_repo.update(test)
         return TestDetailResponse.from_db(saved)
@@ -144,6 +147,12 @@ class TestService:
                         "must have at least 2 answer options"
                     ),
                 )
+            for opt_idx, opt in enumerate(q.options, start=1):
+                if not opt.text or not opt.text.strip():
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail=f"Question #{idx}, Option #{opt_idx} text cannot be empty",
+                    )
             if not q.correct_answers or len(q.correct_answers) == 0:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,

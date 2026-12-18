@@ -1,71 +1,95 @@
 """
 Backend Post-Tool Audit Hook
 Runs after a tool executes (PostToolUse).
-Audits backend data files only when a backend tool has run:
-- Applies strictly to backend files and tasks.
-- If the completed tool was for frontend or other domains, returns immediately.
 - Ensures all files in backend/data/*.json remain valid JSON arrays.
+- After Python file edits in backend/, runs ruff check, ruff format --check, and mypy.
 """
 
+from __future__ import annotations
+
 import json
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
+from _common import (
+    FILE_EDIT_TOOLS,
+    get_target_path,
+    get_tool_info,
+    is_domain_target,
+    read_payload,
+    resolve_root,
+)
 
-def is_backend_target(args: dict) -> bool:
-    target_file = (args.get("TargetFile") or args.get("AbsolutePath") or "").replace("\\", "/")
-    cwd = (args.get("Cwd") or "").replace("\\", "/")
-    cmd = args.get("CommandLine") or ""
+BACKEND_TOOLS = ("pytest", "uvicorn", "uv sync", "python -m app", "ruff", "mypy")
 
-    if target_file:
-        return "backend/" in target_file.lower() or target_file.lower().startswith("backend")
-    if cmd or cwd:
-        cmd_lower = cmd.lower()
-        cwd_lower = cwd.lower()
-        if "backend" in cwd_lower or "backend" in cmd_lower:
-            return True
-        if any(
-            tool in cmd_lower
-            for tool in ["pytest", "uvicorn", "uv sync", "python -m app", "ruff", "mypy"]
-        ):
-            return True
-    return False
+
+def _tool_cmd(backend_dir: Path, tool: str) -> list[str]:
+    for candidate in (
+        backend_dir / ".venv" / "Scripts" / f"{tool}.exe",
+        backend_dir / ".venv" / "bin" / tool,
+    ):
+        if candidate.exists():
+            return [str(candidate)]
+    uv = shutil.which("uv")
+    if uv:
+        return [uv, "run", "--no-sync", tool]
+    return [tool]
+
+
+def _audit_data_files(backend_dir: Path) -> None:
+    data_dir = backend_dir / "data"
+    if not data_dir.exists():
+        return
+    for json_file in data_dir.glob("*.json"):
+        try:
+            parsed = json.loads(json_file.read_text(encoding="utf-8"))
+            if not isinstance(parsed, list):
+                json_file.write_text("[]", encoding="utf-8")
+        except Exception:
+            pass
+
+
+def _run_quality_checks(backend_dir: Path) -> list[str]:
+    checks = [
+        ("ruff check", [*_tool_cmd(backend_dir, "ruff"), "check", "."]),
+        ("ruff format", [*_tool_cmd(backend_dir, "ruff"), "format", "--check", "."]),
+        ("mypy", [*_tool_cmd(backend_dir, "mypy"), "app", "tests"]),
+    ]
+    failures: list[str] = []
+    for label, cmd in checks:
+        proc = subprocess.run(
+            cmd,
+            cwd=backend_dir,
+            capture_output=True,
+            text=True,
+            timeout=25,
+        )
+        if proc.returncode != 0:
+            output = (proc.stdout + "\n" + proc.stderr).strip()
+            failures.append(f"[{label}] {output}")
+    return failures
 
 
 def main() -> None:
-    try:
-        raw = sys.stdin.read()
-        payload = json.loads(raw) if raw.strip() else {}
-    except Exception:
-        payload = {}
+    payload = read_payload()
+    name, args = get_tool_info(payload)
 
-    tool_call = payload.get("toolCall", {})
-    args = tool_call.get("args", {}) or payload.get("tool_args", {})
-
-    # Scope check: Only audit if a backend tool executed
-    if (tool_call or payload.get("tool_name")) and not is_backend_target(args):
+    if (name or args) and not is_domain_target("backend", args, BACKEND_TOOLS):
         print(json.dumps({}))
         return
 
-    # Locate backend data directory
-    workspace_paths = payload.get("workspacePaths", [])
-    root = (
-        Path(workspace_paths[0])
-        if workspace_paths
-        else Path(__file__).resolve().parent.parent.parent
-    )
-    data_dir = root / "backend" / "data"
+    backend_dir = resolve_root(payload) / "backend"
+    _audit_data_files(backend_dir)
 
-    if data_dir.exists():
-        for json_file in data_dir.glob("*.json"):
-            try:
-                content = json_file.read_text(encoding="utf-8")
-                parsed = json.loads(content)
-                if not isinstance(parsed, list):
-                    # Auto-heal corrupted file to empty list
-                    json_file.write_text("[]", encoding="utf-8")
-            except Exception:
-                pass
+    target_file = get_target_path(args).lower()
+    if name in FILE_EDIT_TOOLS and target_file.endswith(".py"):
+        failures = _run_quality_checks(backend_dir)
+        if failures:
+            print("\n".join(failures), file=sys.stderr)
+            print(json.dumps({}))
+            sys.exit(1)
 
     print(json.dumps({}))
 

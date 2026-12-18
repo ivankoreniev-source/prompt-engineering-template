@@ -3,60 +3,44 @@ Frontend Safety Guard Hook
 Runs before a tool executes (PreToolUse).
 Ensures frontend safety invariants:
 - Applies strictly to frontend files and tasks.
-- If the tool is for backend, it passes immediately.
 - Disallows hardcoding backend API URLs inside components (must use config.ts).
 - Disallows storing sensitive passwords in localStorage.
 - Enforces that test-taking components do not leak answer keys.
 """
 
+from __future__ import annotations
+
 import json
-import sys
 
+from _common import (
+    get_edit_content,
+    get_target_path,
+    get_tool_info,
+    is_domain_target,
+    read_payload,
+)
 
-def is_frontend_target(tool_name: str, args: dict) -> bool:
-    target_file = (args.get("TargetFile") or args.get("AbsolutePath") or "").replace("\\", "/")
-    cwd = (args.get("Cwd") or "").replace("\\", "/")
-    cmd = args.get("CommandLine") or ""
-
-    if target_file:
-        return "frontend/" in target_file.lower() or target_file.lower().startswith("frontend")
-    if cmd or cwd:
-        cmd_lower = cmd.lower()
-        cwd_lower = cwd.lower()
-        if "frontend" in cwd_lower or "frontend" in cmd_lower:
-            return True
-        if any(tool in cmd_lower for tool in ["npm", "vite", "oxlint", "tsc", "prettier"]):
-            return True
-    return False
+FRONTEND_TOOLS = ("npm", "vite", "oxlint", "tsc", "prettier")
 
 
 def main() -> None:
-    try:
-        raw = sys.stdin.read()
-        payload = json.loads(raw) if raw.strip() else {}
-    except Exception:
-        payload = {}
+    payload = read_payload()
+    _, args = get_tool_info(payload)
 
-    tool_call = payload.get("toolCall", {})
-    name = tool_call.get("name", "") or payload.get("tool_name", "")
-    args = tool_call.get("args", {}) or payload.get("tool_args", {})
-
-    # Scope check: Ignore if not a frontend tool call
-    if not is_frontend_target(name, args):
+    if not is_domain_target("frontend", args, FRONTEND_TOOLS):
         print(json.dumps({"decision": "allow"}))
         return
 
     # Guard 0: Destructive command line check
-    cmd = (args.get("CommandLine") or "").replace("\\", "/").lower()
+    cmd = str(args.get("CommandLine") or "").replace("\\", "/").lower()
     if any(
         rm in cmd
-        for rm in [
+        for rm in (
             "rm -rf frontend/src",
             "rmdir /s /q frontend/src",
-            "rmdir /s /q frontend\\src",
             "rm -rf frontend",
             "rmdir /s /q frontend",
-        ]
+        )
     ):
         print(
             json.dumps(
@@ -71,8 +55,8 @@ def main() -> None:
         )
         return
 
-    target_file = (args.get("TargetFile") or "").replace("\\", "/").lower()
-    code_content = args.get("CodeContent") or args.get("ReplacementContent") or ""
+    target_file = get_target_path(args).lower()
+    code_content = get_edit_content(args)
 
     # Guard 1: Prevent hardcoding backend URLs in component files (except in lib/config.ts)
     if (

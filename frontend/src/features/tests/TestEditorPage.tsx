@@ -27,6 +27,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
+import { AiTestGeneratorPanel } from "./AiTestGeneratorPanel";
+import type { GenerateTestDraft } from "@/types/ai";
+import { getApiErrorMessage } from "@/lib/utils";
 import {
   AlertCircle,
   ArrowLeft,
@@ -352,9 +355,8 @@ const TestEditorForm: React.FC<TestEditorFormProps> = ({
       }
 
       dispatch(navigate({ view: "my-tests" }));
-    } catch (err: any) {
-      const message = err?.data?.detail || "Failed to save test";
-      setValidationError(message);
+    } catch (err: unknown) {
+      setValidationError(getApiErrorMessage(err, "Failed to save test"));
     }
   };
 
@@ -411,6 +413,24 @@ const TestEditorForm: React.FC<TestEditorFormProps> = ({
           <span>{validationError}</span>
         </div>
       )}
+
+      {/* AI Test Generator */}
+      <AiTestGeneratorPanel
+        onApplyDraft={(draft: GenerateTestDraft) => {
+          setTitle(draft.title);
+          setDescription(draft.description);
+          setCategory(draft.category);
+          setDifficulty(draft.difficulty);
+          setQuestions(draft.questions);
+          setValidationError(null);
+          dispatch(
+            addToast({
+              type: "success",
+              text: "AI draft applied! Review questions and reasoning before saving.",
+            })
+          );
+        }}
+      />
 
       {/* Test Meta Card */}
       <Card className="shadow-xs">

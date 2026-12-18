@@ -157,5 +157,259 @@
       }
     ],
     "completed_at": "2026-10-02T15:49:23.164574Z"
+  },
+  {
+    "id": "57777f58-45c2-43c3-8c56-98b3d46a1d86",
+    "user_id": "96a97566-ac34-499c-87df-d67c4f3453c6",
+    "user_username": "alex_vanek",
+    "test_id": "cb04aef4-2db9-4684-a3fb-7a91aaeb3b90",
+    "test_title": "\u0422\u0435\u0441\u0442 \u043d\u0430 \u0437\u043d\u0430\u043d\u043d\u044f 67",
+    "score": 0,
+    "total_questions": 1,
+    "percentage": 0.0,
+    "passed": false,
+    "answers": [
+      {
+        "question_id": "temp_q_1790154985077uiv",
+        "selected_option_ids": [
+          "opt_1790155009297tv"
+        ]
+      }
+    ],
+    "breakdown": [
+      {
+        "question_id": "temp_q_1790154985077uiv",
+        "question_text": "\u0425\u0442\u043e \u0441\u0442\u0432\u043e\u0440\u0438\u0432 \u043c\u0435\u043c 67",
+        "question_type": "single_choice",
+        "options": [
+          {
+            "id": "opt_1_1790154985077",
+            "text": "\u0432\u0430\u043d\u0435\u043a67"
+          },
+          {
+            "id": "opt_2_1790154985077",
+            "text": "\u0456\u0432\u0430\u043d67"
+          },
+          {
+            "id": "opt_1790155004674cf",
+            "text": "\u0430\u0440\u0441\u0435\u043d67"
+          },
+          {
+            "id": "opt_1790155009297tv",
+            "text": "\u044f\u043a\u0438\u0441\u044c \u0434\u0430\u0443\u043d67"
+          }
+        ],
+        "user_answers": [
+          "opt_1790155009297tv"
+        ],
+        "correct_answers": [
+          "opt_2_1790154985077"
+        ],
+        "is_correct": false,
+        "explanation": ""
+      }
+    ],
+    "completed_at": "2026-12-17T19:16:33.755406Z"
+  },
+  {
+    "id": "5fa3986d-1ced-4fa6-a1de-08ace5f24892",
+    "user_id": "96a97566-ac34-499c-87df-d67c4f3453c6",
+    "user_username": "alex_vanek",
+    "test_id": "f39a82d2-f68f-4425-974f-c7e2eef931c4",
+    "test_title": "\u041e\u0441\u043d\u043e\u0432\u0438 \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0439\u043d\u043e\u0457 \u0441\u0438\u0441\u0442\u0435\u043c\u0438 Linux",
+    "score": 3,
+    "total_questions": 5,
+    "percentage": 60.0,
+    "passed": true,
+    "answers": [
+      {
+        "question_id": "fc5a3369-e528-4ee9-8de5-ec68b5891126",
+        "selected_option_ids": [
+          "b495b8ef-3d91-4a13-aeeb-43c0d914c6d1"
+        ]
+      },
+      {
+        "question_id": "376abbd9-9fdd-4f8a-b5b5-ba7d2d6735cc",
+        "selected_option_ids": [
+          "c8b31131-a5b0-4adc-91e5-fe28cca324b8"
+        ]
+      },
+      {
+        "question_id": "2fd32271-c2be-44ee-967a-2457dc718042",
+        "selected_option_ids": [
+          "705912f8-f656-4603-bd1f-fb152d89735f"
+        ]
+      },
+      {
+        "question_id": "b0ae310e-f2e7-49f7-b6de-9bf5b68aa8df",
+        "selected_option_ids": [
+          "c4bc1676-8fee-4d8e-b3e6-5008eaa4db5d"
+        ]
+      },
+      {
+        "question_id": "9bb5daae-c69d-459c-b351-8a0e7c60ccee",
+        "selected_option_ids": [
+          "26aaccec-325d-4ecf-9a0d-4337d40eb47e"
+        ]
+      }
+    ],
+    "breakdown": [
+      {
+        "question_id": "fc5a3369-e528-4ee9-8de5-ec68b5891126",
+        "question_text": "\u042f\u043a\u0430 \u0434\u0438\u0440\u0435\u043a\u0442\u043e\u0440\u0456\u044f \u0432 \u0456\u0454\u0440\u0430\u0440\u0445\u0456\u0457 \u0444\u0430\u0439\u043b\u043e\u0432\u043e\u0457 \u0441\u0438\u0441\u0442\u0435\u043c\u0438 Linux \u0437\u0430\u0437\u0432\u0438\u0447\u0430\u0439 \u043c\u0456\u0441\u0442\u0438\u0442\u044c \u043a\u043e\u043d\u0444\u0456\u0433\u0443\u0440\u0430\u0446\u0456\u0439\u043d\u0456 \u0444\u0430\u0439\u043b\u0438 \u0441\u0438\u0441\u0442\u0435\u043c\u0438?",
+        "question_type": "single_choice",
+        "options": [
+          {
+            "id": "72c9a89c-33d2-44a1-8285-f52e7fe77937",
+            "text": "/var"
+          },
+          {
+            "id": "b495b8ef-3d91-4a13-aeeb-43c0d914c6d1",
+            "text": "/etc"
+          },
+          {
+            "id": "2d9dd19c-7290-4489-ad90-d01110356e18",
+            "text": "/bin"
+          },
+          {
+            "id": "769aaed6-06e0-4759-b194-739a1f9f0bd6",
+            "text": "/usr"
+          }
+        ],
+        "user_answers": [
+          "b495b8ef-3d91-4a13-aeeb-43c0d914c6d1"
+        ],
+        "correct_answers": [
+          "b495b8ef-3d91-4a13-aeeb-43c0d914c6d1"
+        ],
+        "is_correct": true,
+        "explanation": "\u0414\u0438\u0440\u0435\u043a\u0442\u043e\u0440\u0456\u044f /etc \u043c\u0456\u0441\u0442\u0438\u0442\u044c \u0437\u0430\u0433\u0430\u043b\u044c\u043d\u043e\u0441\u0438\u0441\u0442\u0435\u043c\u043d\u0456 \u043a\u043e\u043d\u0444\u0456\u0433\u0443\u0440\u0430\u0446\u0456\u0439\u043d\u0456 \u0444\u0430\u0439\u043b\u0438 \u0442\u0430 \u0441\u043a\u0440\u0438\u043f\u0442\u0438 \u0456\u043d\u0456\u0446\u0456\u0430\u043b\u0456\u0437\u0430\u0446\u0456\u0457."
+      },
+      {
+        "question_id": "376abbd9-9fdd-4f8a-b5b5-ba7d2d6735cc",
+        "question_text": "\u042f\u043a\u0430 \u043a\u043e\u043c\u0430\u043d\u0434\u0430 \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u043e\u0432\u0443\u0454\u0442\u044c\u0441\u044f \u0434\u043b\u044f \u0437\u043c\u0456\u043d\u0438 \u043f\u0440\u0430\u0432 \u0434\u043e\u0441\u0442\u0443\u043f\u0443 \u0434\u043e \u0444\u0430\u0439\u043b\u0443 \u0430\u0431\u043e \u0434\u0438\u0440\u0435\u043a\u0442\u043e\u0440\u0456\u0457 \u0432 Linux?",
+        "question_type": "single_choice",
+        "options": [
+          {
+            "id": "c8b31131-a5b0-4adc-91e5-fe28cca324b8",
+            "text": "chown"
+          },
+          {
+            "id": "8dd125f9-4b61-4623-963f-366988e05e82",
+            "text": "chgrp"
+          },
+          {
+            "id": "65f76f9a-c0dd-4b35-9471-ae3e87b49375",
+            "text": "chmod"
+          },
+          {
+            "id": "e296df39-ae92-486d-815c-18eff61544b0",
+            "text": "umask"
+          }
+        ],
+        "user_answers": [
+          "c8b31131-a5b0-4adc-91e5-fe28cca324b8"
+        ],
+        "correct_answers": [
+          "65f76f9a-c0dd-4b35-9471-ae3e87b49375"
+        ],
+        "is_correct": false,
+        "explanation": "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 chmod (change mode) \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u043e\u0432\u0443\u0454\u0442\u044c\u0441\u044f \u0434\u043b\u044f \u0437\u043c\u0456\u043d\u0438 \u043f\u0440\u0430\u0432 \u0434\u043e\u0441\u0442\u0443\u043f\u0443 (\u0447\u0438\u0442\u0430\u043d\u043d\u044f, \u0437\u0430\u043f\u0438\u0441, \u0432\u0438\u043a\u043e\u043d\u0430\u043d\u043d\u044f) \u0434\u043b\u044f \u0432\u043b\u0430\u0441\u043d\u0438\u043a\u0430, \u0433\u0440\u0443\u043f\u0438 \u0442\u0430 \u0456\u043d\u0448\u0438\u0445 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456\u0432."
+      },
+      {
+        "question_id": "2fd32271-c2be-44ee-967a-2457dc718042",
+        "question_text": "\u0429\u043e \u043e\u0437\u043d\u0430\u0447\u0430\u0454 \u0447\u0438\u0441\u043b\u043e\u0432\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f \u043f\u0440\u0430\u0432 \u0434\u043e\u0441\u0442\u0443\u043f\u0443 '755' \u043f\u0440\u0438 \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u043d\u043d\u0456 \u043a\u043e\u043c\u0430\u043d\u0434\u0438 chmod?",
+        "question_type": "single_choice",
+        "options": [
+          {
+            "id": "4282a34e-e92b-4b8b-b0e5-8763bf1de170",
+            "text": "\u0412\u043b\u0430\u0441\u043d\u0438\u043a \u043c\u0430\u0454 \u0432\u0441\u0456 \u043f\u0440\u0430\u0432\u0430 (7), \u0433\u0440\u0443\u043f\u0430 \u0442\u0430 \u0456\u043d\u0448\u0456 \u2014 \u043b\u0438\u0448\u0435 \u0447\u0438\u0442\u0430\u043d\u043d\u044f \u0456 \u0432\u0438\u043a\u043e\u043d\u0430\u043d\u043d\u044f (5)."
+          },
+          {
+            "id": "705912f8-f656-4603-bd1f-fb152d89735f",
+            "text": "\u0412\u043b\u0430\u0441\u043d\u0438\u043a \u043c\u0430\u0454 \u043f\u0440\u0430\u0432\u043e \u0442\u0456\u043b\u044c\u043a\u0438 \u043d\u0430 \u0447\u0438\u0442\u0430\u043d\u043d\u044f (7 \u2014 \u043f\u043e\u043c\u0438\u043b\u043a\u043e\u0432\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f), \u0456\u043d\u0448\u0456 \u2014 \u043f\u043e\u0432\u043d\u0456 \u043f\u0440\u0430\u0432\u0430."
+          },
+          {
+            "id": "4df539ed-3f08-4921-8cd5-d52450ebeb22",
+            "text": "\u0423\u0441\u0456 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456 \u043c\u0430\u044e\u0442\u044c \u043f\u043e\u0432\u043d\u0438\u0439 \u0434\u043e\u0441\u0442\u0443\u043f (7), \u043a\u0440\u0456\u043c \u0456\u043d\u0448\u0438\u0445 (5)."
+          },
+          {
+            "id": "d3568ccb-dd63-4124-8e04-8f5ecd3a974a",
+            "text": "\u0412\u043b\u0430\u0441\u043d\u0438\u043a \u043c\u0430\u0454 \u043f\u0440\u0430\u0432\u043e \u043d\u0430 \u0447\u0438\u0442\u0430\u043d\u043d\u044f \u0456 \u0437\u0430\u043f\u0438\u0441 (5), \u0456\u043d\u0448\u0456 \u2014 \u043f\u043e\u0432\u043d\u0438\u0439 \u0434\u043e\u0441\u0442\u0443\u043f (7)."
+          }
+        ],
+        "user_answers": [
+          "705912f8-f656-4603-bd1f-fb152d89735f"
+        ],
+        "correct_answers": [
+          "4282a34e-e92b-4b8b-b0e5-8763bf1de170"
+        ],
+        "is_correct": false,
+        "explanation": "\u0423 \u0432\u0456\u0441\u0456\u043c\u043a\u043e\u0432\u0456\u0439 \u0441\u0438\u0441\u0442\u0435\u043c\u0456 7 \u043e\u0437\u043d\u0430\u0447\u0430\u0454 \u0447\u0438\u0442\u0430\u043d\u043d\u044f(4)+\u0437\u0430\u043f\u0438\u0441(2)+\u0432\u0438\u043a\u043e\u043d\u0430\u043d\u043d\u044f(1), \u0430 5 \u043e\u0437\u043d\u0430\u0447\u0430\u0454 \u0447\u0438\u0442\u0430\u043d\u043d\u044f(4)+\u0432\u0438\u043a\u043e\u043d\u0430\u043d\u043d\u044f(1). \u041f\u043e\u0440\u044f\u0434\u043e\u043a: \u0432\u043b\u0430\u0441\u043d\u0438\u043a, \u0433\u0440\u0443\u043f\u0430, \u0456\u043d\u0448\u0456."
+      },
+      {
+        "question_id": "b0ae310e-f2e7-49f7-b6de-9bf5b68aa8df",
+        "question_text": "\u042f\u043a\u0430 \u0443\u0442\u0438\u043b\u0456\u0442\u0430 \u0434\u043e\u0437\u0432\u043e\u043b\u044f\u0454 \u043f\u0435\u0440\u0435\u0433\u043b\u044f\u043d\u0443\u0442\u0438 \u0441\u043f\u0438\u0441\u043e\u043a \u0430\u043a\u0442\u0438\u0432\u043d\u0438\u0445 \u043f\u0440\u043e\u0446\u0435\u0441\u0456\u0432 \u0443 \u0440\u0435\u0430\u043b\u044c\u043d\u043e\u043c\u0443 \u0447\u0430\u0441\u0456 \u0437 \u0434\u0438\u043d\u0430\u043c\u0456\u0447\u043d\u0438\u043c \u043e\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u044f\u043c?",
+        "question_type": "single_choice",
+        "options": [
+          {
+            "id": "2c699bc6-0f4d-4269-ba0b-01de999447db",
+            "text": "ps"
+          },
+          {
+            "id": "c4bc1676-8fee-4d8e-b3e6-5008eaa4db5d",
+            "text": "top"
+          },
+          {
+            "id": "c78d3bc4-a6a4-447a-9f4f-d3dd54ac5a43",
+            "text": "ls"
+          },
+          {
+            "id": "9a380ec8-6333-4dfb-8afe-7a59fdc2d561",
+            "text": "df"
+          }
+        ],
+        "user_answers": [
+          "c4bc1676-8fee-4d8e-b3e6-5008eaa4db5d"
+        ],
+        "correct_answers": [
+          "c4bc1676-8fee-4d8e-b3e6-5008eaa4db5d"
+        ],
+        "is_correct": true,
+        "explanation": "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 top \u0432\u0438\u0432\u043e\u0434\u0438\u0442\u044c \u0456\u043d\u0442\u0435\u0440\u0430\u043a\u0442\u0438\u0432\u043d\u0438\u0439 \u0441\u043f\u0438\u0441\u043e\u043a \u043f\u0440\u043e\u0446\u0435\u0441\u0456\u0432 \u043e\u043f\u0435\u0440\u0430\u0446\u0456\u0439\u043d\u043e\u0457 \u0441\u0438\u0441\u0442\u0435\u043c\u0438 \u0432 \u0440\u0435\u0430\u043b\u044c\u043d\u043e\u043c\u0443 \u0447\u0430\u0441\u0456 \u0440\u0430\u0437\u043e\u043c \u0456\u0437 \u043d\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0435\u043d\u043d\u044f\u043c \u043d\u0430 CPU \u0442\u0430 RAM."
+      },
+      {
+        "question_id": "9bb5daae-c69d-459c-b351-8a0e7c60ccee",
+        "question_text": "\u042f\u043a\u0438\u0439 \u043f\u0430\u043a\u0435\u0442\u043d\u0438\u0439 \u043c\u0435\u043d\u0435\u0434\u0436\u0435\u0440 \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u043e\u0432\u0443\u0454\u0442\u044c\u0441\u044f \u0432 \u0434\u0438\u0441\u0442\u0440\u0438\u0431\u0443\u0442\u0438\u0432\u0430\u0445 \u043d\u0430 \u0431\u0430\u0437\u0456 Debian (\u043d\u0430\u043f\u0440\u0438\u043a\u043b\u0430\u0434, Ubuntu) \u0434\u043b\u044f \u0432\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u044f \u043f\u0440\u043e\u0433\u0440\u0430\u043c?",
+        "question_type": "single_choice",
+        "options": [
+          {
+            "id": "3b6cd659-f139-4ae3-a48c-9255f45515f4",
+            "text": "pacman"
+          },
+          {
+            "id": "b5af20d5-d6d1-4267-ad70-970f8d966f46",
+            "text": "rpm"
+          },
+          {
+            "id": "26aaccec-325d-4ecf-9a0d-4337d40eb47e",
+            "text": "apt"
+          },
+          {
+            "id": "3c9de92b-e5f3-40bc-9e5c-41e8bc0b97eb",
+            "text": "yum"
+          }
+        ],
+        "user_answers": [
+          "26aaccec-325d-4ecf-9a0d-4337d40eb47e"
+        ],
+        "correct_answers": [
+          "26aaccec-325d-4ecf-9a0d-4337d40eb47e"
+        ],
+        "is_correct": true,
+        "explanation": "APT (Advanced Package Tool) \u0442\u0430 \u0439\u043e\u0433\u043e \u0444\u0440\u043e\u043d\u0442\u0435\u043d\u0434 apt-get/apt \u0454 \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u0438\u043c \u043c\u0435\u043d\u0435\u0434\u0436\u0435\u0440\u043e\u043c \u043f\u0430\u043a\u0435\u0442\u0456\u0432 \u0434\u043b\u044f Debian-\u043f\u043e\u0434\u0456\u0431\u043d\u0438\u0445 \u0434\u0438\u0441\u0442\u0440\u0438\u0431\u0443\u0442\u0438\u0432\u0456\u0432."
+      }
+    ],
+    "completed_at": "2026-12-17T19:18:57.762467Z"
   }
 ]

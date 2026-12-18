@@ -3,62 +3,44 @@ Backend Safety Guard Hook
 Runs before a tool executes (PreToolUse).
 Ensures backend safety invariants are preserved:
 - Applies strictly to backend files and tasks.
-- If the tool is for frontend, it passes immediately.
 - Blocks destructive operations on backend/data/*.json.
-- Enforces answer key sanitization and PBKDF2 password security.
+- Enforces PBKDF2 password security in auth_service.py.
 """
 
+from __future__ import annotations
+
 import json
-import sys
 
+from _common import (
+    WHOLE_WRITE_TOOLS,
+    get_edit_content,
+    get_target_path,
+    get_tool_info,
+    is_domain_target,
+    read_payload,
+)
 
-def is_backend_target(tool_name: str, args: dict) -> bool:
-    target_file = (args.get("TargetFile") or args.get("AbsolutePath") or "").replace("\\", "/")
-    cwd = (args.get("Cwd") or "").replace("\\", "/")
-    cmd = args.get("CommandLine") or ""
-
-    if target_file:
-        return "backend/" in target_file.lower() or target_file.lower().startswith("backend")
-    if cmd or cwd:
-        cmd_lower = cmd.lower()
-        cwd_lower = cwd.lower()
-        if "backend" in cwd_lower or "backend" in cmd_lower:
-            return True
-        if any(
-            tool in cmd_lower
-            for tool in ["pytest", "uvicorn", "uv sync", "python -m app", "ruff", "mypy"]
-        ):
-            return True
-    return False
+BACKEND_TOOLS = ("pytest", "uvicorn", "uv sync", "python -m app", "ruff", "mypy")
 
 
 def main() -> None:
-    try:
-        raw = sys.stdin.read()
-        payload = json.loads(raw) if raw.strip() else {}
-    except Exception:
-        payload = {}
+    payload = read_payload()
+    name, args = get_tool_info(payload)
 
-    tool_call = payload.get("toolCall", {})
-    name = tool_call.get("name", "") or payload.get("tool_name", "")
-    args = tool_call.get("args", {}) or payload.get("tool_args", {})
-
-    # Scope check: Ignore if not a backend tool call
-    if not is_backend_target(name, args):
+    if not is_domain_target("backend", args, BACKEND_TOOLS):
         print(json.dumps({"decision": "allow"}))
         return
 
     # Guard 1: Destructive command line check
-    cmd = (args.get("CommandLine") or "").replace("\\", "/").lower()
+    cmd = str(args.get("CommandLine") or "").replace("\\", "/").lower()
     if any(
         rm in cmd
-        for rm in [
+        for rm in (
             "rm -rf backend/data",
             "rmdir /s /q backend/data",
-            "rmdir /s /q backend\\data",
             "del /s /q backend/data",
             "del /q backend/data",
-        ]
+        )
     ):
         print(
             json.dumps(
@@ -73,14 +55,13 @@ def main() -> None:
         )
         return
 
-    # Safety checks for backend file modifications
-    target_file = (args.get("TargetFile") or "").replace("\\", "/").lower()
-    code_content = args.get("CodeContent") or args.get("ReplacementContent") or ""
+    target_file = get_target_path(args).lower()
+    code_content = get_edit_content(args)
 
-    # Guard 2: Never delete or blank out core backend data files
+    # Guard 2: Never blank out core backend data files on full write
     if (
         "backend/data/" in target_file
-        and name in ["write_to_file", "replace_file_content"]
+        and name in WHOLE_WRITE_TOOLS
         and len(code_content.strip()) < 2
     ):
         print(
@@ -116,7 +97,6 @@ def main() -> None:
         )
         return
 
-    # Passed all backend safety checks
     print(json.dumps({"decision": "allow"}))
 
 

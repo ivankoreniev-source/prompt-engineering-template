@@ -8,10 +8,10 @@ This repository is a full-stack web application: **FastAPI** backend and **React
 - `frontend/` — **React + TypeScript**, **Vite**, **shadcn/ui**, **Redux Toolkit** (RTK Query for API, slices for UI state).
 - `docs/` — Feature documentation organized per feature (`docs/<feature>/`), with unified `business-requirements.md`, `architecture.md`, and `test-cases.md` covering both frontend and backend for that feature. Includes `docs/brd.txt` (authoritative Business Requirements Document & prompt).
 - `.agents/` — Antigravity agent customizations organized into Shared, Frontend & Backend configurations:
-  - `rules/` (scoped via `PathFilters` / `pathFilters` / `globs`):
-    - Shared: `shared-rules.md` (scoped to `**/*`)
-    - Backend: `backend-architecture.md`, `backend-coding-standards.md`, `backend-security-and-data.md` (`PathFilters: ["backend/**"]`)
-    - Frontend: `frontend-architecture.md`, `frontend-coding-standards.md`, `frontend-security-and-data.md` (`PathFilters: ["frontend/**"]`)
+  - `rules/` (scoped via `trigger` & `globs`):
+    - Shared: `shared-rules.md` (`trigger: always_on`, `globs: "**/*"`)
+    - Backend: `backend-architecture.md`, `backend-coding-standards.md`, `backend-security-and-data.md` (`trigger: glob`, `globs: "backend/**"`)
+    - Frontend: `frontend-architecture.md`, `frontend-coding-standards.md`, `frontend-security-and-data.md` (`trigger: glob`, `globs: "frontend/**"`)
     - Directory rules: `backend/AGENTS.md`, `frontend/AGENTS.md`
   - `skills/` (`PathFilters` scoped):
     - Backend: `backend-run-quizcraft`, `backend-test-quizcraft`, `backend-add-quizcraft-feature` (`PathFilters: ["backend/**"]`)

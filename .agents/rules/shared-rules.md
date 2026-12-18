@@ -1,9 +1,7 @@
 ---
 description: Shared Engineering Standards, Architecture, and Quality Rules for QuizCraft
-globs: ["**/*"]
-pathFilters: ["**/*"]
-PathFilters: ["**/*"]
-paths: ["**/*"]
+trigger: always_on
+globs: "**/*"
 ---
 
 # Shared Project Rules (Global)
@@ -34,3 +32,8 @@ Before declaring any task or feature complete, verify through the corresponding 
    - `npm run format:check`
    - `npm run typecheck`
    - `npm run build`
+
+## 4. Jira Board & Workflow Tracking
+Whenever working with Jira tasks:
+- **Immediate Board Visibility**: Every created issue must be assigned (`lookupJiraAccountId`, `createJiraIssue` / `editJiraIssue`) and linked to the target Jira project (`getVisibleJiraProjects`, `getJiraIssueTypeMetaWithFields`) and current sprint (via sprint field in `editJiraIssue` when supported by project metadata) so that it appears directly on the team's active Jira Board.
+- **Stage-by-Stage Transparency**: Always transition tasks sequentially (`To Do` -> `In Progress` -> `In Review` -> `Done` via `getTransitionsForJiraIssue` and `transitionJiraIssue`) accompanying each stage change with informative comments (`addCommentToJiraIssue`) so that progress is clearly visible on the board at every phase.

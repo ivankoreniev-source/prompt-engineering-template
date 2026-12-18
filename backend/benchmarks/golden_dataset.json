@@ -1,0 +1,371 @@
+{
+  "generation_cases": [
+    {
+      "id": "gen_01_python_mutability",
+      "topic": "Python list mutability, sort() vs sorted(), and shallow vs deep copy",
+      "source_text": null,
+      "question_count": 4,
+      "difficulty": "medium",
+      "question_types": ["single_choice"],
+      "language": "en",
+      "expected_keywords": ["sort", "sorted", "copy", ["mutable", "mutability"]],
+      "rubric": "Questions should test in-place vs returning new objects and aliasing traps, with plausible distractors."
+    },
+    {
+      "id": "gen_02_rest_http_uk",
+      "topic": "HTTP методи та статус-коди в REST API (GET, POST, PUT, PATCH, 200, 201, 204, 400, 401, 403, 404)",
+      "source_text": null,
+      "question_count": 4,
+      "difficulty": "medium",
+      "question_types": ["single_choice", "true_false"],
+      "language": "uk",
+      "expected_keywords": ["201", "401", "403", ["ідемпотент", "idempotent"]],
+      "rubric": "Clear distinction between 401 vs 403, PUT vs PATCH, and idempotency in Ukrainian."
+    },
+    {
+      "id": "gen_03_sql_joins",
+      "topic": "SQL JOIN types (INNER, LEFT, RIGHT, FULL OUTER) and NULL handling",
+      "source_text": null,
+      "question_count": 3,
+      "difficulty": "easy",
+      "question_types": ["single_choice", "true_false"],
+      "language": "en",
+      "expected_keywords": ["LEFT JOIN", "INNER JOIN", "NULL"],
+      "rubric": "Beginner-friendly questions clearly contrasting unmatched row preservation."
+    },
+    {
+      "id": "gen_04_prompt_eng_uk",
+      "topic": "Техніки промпт-інжинірингу: Zero-Shot, Few-Shot, Chain-of-Thought, Structured Outputs",
+      "source_text": "Chain-of-Thought (CoT) prompting encourages the model to produce intermediate reasoning steps before the final answer. Few-shot prompting provides input-output examples in context. Structured outputs enforce a strict JSON schema.",
+      "question_count": 4,
+      "difficulty": "medium",
+      "question_types": ["single_choice", "multiple_choice"],
+      "language": "uk",
+      "expected_keywords": ["Chain-of-Thought", "Few-Shot", "JSON"],
+      "rubric": "Grounded in the source text while testing practical trade-offs of each prompting technique."
+    },
+    {
+      "id": "gen_05_git_rebase_merge",
+      "topic": "Git branching: merge vs rebase, detached HEAD, and force-with-lease",
+      "source_text": null,
+      "question_count": 3,
+      "difficulty": "hard",
+      "question_types": ["single_choice", "multiple_choice"],
+      "language": "en",
+      "expected_keywords": ["rebase", "merge", "HEAD", "history"],
+      "rubric": "Hard-level scenario questions on commit history rewriting and shared branch safety."
+    },
+    {
+      "id": "gen_06_async_python_uk",
+      "topic": "Асинхронне програмування в Python: asyncio, event loop, coroutines, await",
+      "source_text": null,
+      "question_count": 3,
+      "difficulty": "hard",
+      "question_types": ["single_choice"],
+      "language": "uk",
+      "expected_keywords": ["asyncio", "await", "event loop"],
+      "rubric": "Tests blocking vs non-blocking I/O and coroutine scheduling pitfalls."
+    },
+    {
+      "id": "gen_07_security_auth",
+      "topic": "Web authentication: JWT vs stateful sessions, password hashing (bcrypt/argon2), CORS",
+      "source_text": null,
+      "question_count": 3,
+      "difficulty": "medium",
+      "question_types": ["multiple_choice", "true_false"],
+      "language": "en",
+      "expected_keywords": ["JWT", "hash", "CORS"],
+      "rubric": "Accurate security concepts without common myths (e.g. encryption vs hashing)."
+    },
+    {
+      "id": "gen_08_algorithms_bigo_uk",
+      "topic": "Алгоритмічна складність Big-O: бінарний пошук, хеш-таблиці, сортування злиттям",
+      "source_text": null,
+      "question_count": 4,
+      "difficulty": "easy",
+      "question_types": ["single_choice", "true_false"],
+      "language": "uk",
+      "expected_keywords": ["O(log n)", "O(1)", "O(n log n)"],
+      "rubric": "Foundational Big-O complexities with realistic distractors."
+    }
+  ],
+  "evaluation_cases": [
+    {
+      "id": "eval_01_python_misconceptions_en",
+      "language": "en",
+      "expected_focus_points": ["sort", "None", "sorted", ["mutable", "mutability"]],
+      "result": {
+        "id": "res-eval-01",
+        "user_id": "u-1",
+        "user_username": "student_a",
+        "test_id": "t-1",
+        "test_title": "Python Core Concepts",
+        "score": 1,
+        "total_questions": 3,
+        "percentage": 33.33,
+        "passed": false,
+        "answers": [],
+        "breakdown": [
+          {
+            "question_id": "q1",
+            "question_text": "What does `nums = [3, 1, 2]; res = nums.sort()` assign to `res`?",
+            "question_type": "single_choice",
+            "options": [
+              {"id": "o1", "text": "[1, 2, 3]"},
+              {"id": "o2", "text": "None"},
+              {"id": "o3", "text": "[3, 1, 2]"}
+            ],
+            "user_answers": ["o1"],
+            "correct_answers": ["o2"],
+            "is_correct": false,
+            "explanation": "list.sort() sorts in-place and returns None."
+          },
+          {
+            "question_id": "q2",
+            "question_text": "Which data type is immutable in Python?",
+            "question_type": "single_choice",
+            "options": [
+              {"id": "o4", "text": "list"},
+              {"id": "o5", "text": "dict"},
+              {"id": "o6", "text": "tuple"}
+            ],
+            "user_answers": ["o6"],
+            "correct_answers": ["o6"],
+            "is_correct": true,
+            "explanation": "Tuples are immutable."
+          },
+          {
+            "question_id": "q3",
+            "question_text": "What happens when you pass a mutable default argument `def f(x=[])`?",
+            "question_type": "single_choice",
+            "options": [
+              {"id": "o7", "text": "A fresh list is created on every call"},
+              {"id": "o8", "text": "The same list object is shared across calls"},
+              {"id": "o9", "text": "Python raises TypeError"}
+            ],
+            "user_answers": ["o7"],
+            "correct_answers": ["o8"],
+            "is_correct": false,
+            "explanation": "Default arguments are evaluated once at function definition time."
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval_02_http_status_uk",
+      "language": "uk",
+      "expected_focus_points": ["401", "403", "201"],
+      "result": {
+        "id": "res-eval-02",
+        "user_id": "u-2",
+        "user_username": "student_b",
+        "test_id": "t-2",
+        "test_title": "Основи REST API",
+        "score": 0,
+        "total_questions": 2,
+        "percentage": 0.0,
+        "passed": false,
+        "answers": [],
+        "breakdown": [
+          {
+            "question_id": "q10",
+            "question_text": "Який статус-код означає, що користувач автентифікований, але не має прав доступу до ресурсу?",
+            "question_type": "single_choice",
+            "options": [
+              {"id": "oa", "text": "401 Unauthorized"},
+              {"id": "ob", "text": "403 Forbidden"},
+              {"id": "oc", "text": "404 Not Found"}
+            ],
+            "user_answers": ["oa"],
+            "correct_answers": ["ob"],
+            "is_correct": false,
+            "explanation": "401 для відсутності автентифікації, 403 для заборони доступу."
+          },
+          {
+            "question_id": "q11",
+            "question_text": "Який статус-код найкраще підходить для успішного створення нового ресурсу через POST?",
+            "question_type": "single_choice",
+            "options": [
+              {"id": "od", "text": "200 OK"},
+              {"id": "oe", "text": "201 Created"},
+              {"id": "of", "text": "204 No Content"}
+            ],
+            "user_answers": ["od"],
+            "correct_answers": ["oe"],
+            "is_correct": false,
+            "explanation": "201 Created сигналізує про створення нового ресурсу."
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval_03_perfect_score_en",
+      "language": "en",
+      "expected_focus_points": ["SQL", "LEFT JOIN", "NULL"],
+      "result": {
+        "id": "res-eval-03",
+        "user_id": "u-3",
+        "user_username": "student_c",
+        "test_id": "t-3",
+        "test_title": "SQL Joins",
+        "score": 2,
+        "total_questions": 2,
+        "percentage": 100.0,
+        "passed": true,
+        "answers": [],
+        "breakdown": [
+          {
+            "question_id": "q20",
+            "question_text": "Which JOIN keeps all rows from the left table even if there is no match in the right table?",
+            "question_type": "single_choice",
+            "options": [
+              {"id": "o20a", "text": "INNER JOIN"},
+              {"id": "o20b", "text": "LEFT JOIN"}
+            ],
+            "user_answers": ["o20b"],
+            "correct_answers": ["o20b"],
+            "is_correct": true,
+            "explanation": "LEFT JOIN preserves all left-table rows."
+          },
+          {
+            "question_id": "q21",
+            "question_text": "In SQL, `NULL = NULL` evaluates to TRUE.",
+            "question_type": "true_false",
+            "options": [
+              {"id": "o21a", "text": "True"},
+              {"id": "o21b", "text": "False"}
+            ],
+            "user_answers": ["o21b"],
+            "correct_answers": ["o21b"],
+            "is_correct": true,
+            "explanation": "In three-valued logic, NULL = NULL evaluates to UNKNOWN, not TRUE."
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval_04_multiple_choice_partial_uk",
+      "language": "uk",
+      "expected_focus_points": [["хеш", "hash"], "JWT", "парол"],
+      "result": {
+        "id": "res-eval-04",
+        "user_id": "u-4",
+        "user_username": "student_d",
+        "test_id": "t-4",
+        "test_title": "Безпека веб-додатків",
+        "score": 0,
+        "total_questions": 1,
+        "percentage": 0.0,
+        "passed": false,
+        "answers": [],
+        "breakdown": [
+          {
+            "question_id": "q30",
+            "question_text": "Оберіть правильні твердження про зберігання паролів та JWT:",
+            "question_type": "multiple_choice",
+            "options": [
+              {"id": "o30a", "text": "Паролі потрібно хешувати з сіллю (bcrypt/argon2)"},
+              {"id": "o30b", "text": "Payload у стандартному JWT зашифрований за замовчуванням"},
+              {"id": "o30c", "text": "Підпис JWT перевіряє цілісність токена"}
+            ],
+            "user_answers": ["o30a", "o30b"],
+            "correct_answers": ["o30a", "o30c"],
+            "is_correct": false,
+            "explanation": "JWT payload лише закодований у Base64Url, а не зашифрований."
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval_05_prompt_engineering_en",
+      "language": "en",
+      "expected_focus_points": ["Chain-of-Thought", "temperature", ["deterministic", "JSON"]],
+      "result": {
+        "id": "res-eval-05",
+        "user_id": "u-5",
+        "user_username": "student_e",
+        "test_id": "t-5",
+        "test_title": "Prompt Engineering Fundamentals",
+        "score": 1,
+        "total_questions": 2,
+        "percentage": 50.0,
+        "passed": false,
+        "answers": [],
+        "breakdown": [
+          {
+            "question_id": "q40",
+            "question_text": "What is the main benefit of Chain-of-Thought prompting?",
+            "question_type": "single_choice",
+            "options": [
+              {"id": "o40a", "text": "Reduces token usage"},
+              {"id": "o40b", "text": "Improves multi-step reasoning by eliciting intermediate steps"}
+            ],
+            "user_answers": ["o40b"],
+            "correct_answers": ["o40b"],
+            "is_correct": true,
+            "explanation": "CoT improves reasoning on complex tasks."
+          },
+          {
+            "question_id": "q41",
+            "question_text": "For deterministic JSON extraction, should you use high temperature (e.g. 1.5)?",
+            "question_type": "true_false",
+            "options": [
+              {"id": "o41a", "text": "True"},
+              {"id": "o41b", "text": "False"}
+            ],
+            "user_answers": ["o41a"],
+            "correct_answers": ["o41b"],
+            "is_correct": false,
+            "explanation": "Low temperature (0.0-0.3) is preferred for deterministic structured extraction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval_06_algorithms_uk",
+      "language": "uk",
+      "expected_focus_points": ["O(log n)", "відсортова"],
+      "result": {
+        "id": "res-eval-06",
+        "user_id": "u-6",
+        "user_username": "student_f",
+        "test_id": "t-6",
+        "test_title": "Алгоритми та структури даних",
+        "score": 1,
+        "total_questions": 2,
+        "percentage": 50.0,
+        "passed": false,
+        "answers": [],
+        "breakdown": [
+          {
+            "question_id": "q50",
+            "question_text": "Яка часова складність бінарного пошуку у відсортованому масиві?",
+            "question_type": "single_choice",
+            "options": [
+              {"id": "o50a", "text": "O(n)"},
+              {"id": "o50b", "text": "O(log n)"},
+              {"id": "o50c", "text": "O(1)"}
+            ],
+            "user_answers": ["o50a"],
+            "correct_answers": ["o50b"],
+            "is_correct": false,
+            "explanation": "Бінарний пошук ділить діапазон навпіл на кожному кроці: O(log n)."
+          },
+          {
+            "question_id": "q51",
+            "question_text": "Середня складність пошуку за ключем у хеш-таблиці становить O(1).",
+            "question_type": "true_false",
+            "options": [
+              {"id": "o51a", "text": "True"},
+              {"id": "o51b", "text": "False"}
+            ],
+            "user_answers": ["o51a"],
+            "correct_answers": ["o51a"],
+            "is_correct": true,
+            "explanation": "У середньому випадку хеш-таблиця забезпечує O(1)."
+          }
+        ]
+      }
+    }
+  ]
+}

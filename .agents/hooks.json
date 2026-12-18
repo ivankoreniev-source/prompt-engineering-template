@@ -2,9 +2,7 @@
   "backend-safety-guard": {
     "PreToolUse": [
       {
-        "matcher": "run_command|write_to_file|replace_file_content",
-        "pathFilters": ["backend/**"],
-        "PathFilters": ["backend/**"],
+        "matcher": "run_command|write_file|edit_file|write_to_file|replace_file_content",
         "hooks": [
           {
             "type": "command",
@@ -18,8 +16,6 @@
   "backend-architecture-reminder": {
     "PreInvocation": [
       {
-        "pathFilters": ["backend/**"],
-        "PathFilters": ["backend/**"],
         "type": "command",
         "command": "python hooks/backend_architecture_reminder.py",
         "timeout": 10
@@ -29,14 +25,12 @@
   "backend-post-tool-audit": {
     "PostToolUse": [
       {
-        "matcher": "run_command|write_to_file|replace_file_content",
-        "pathFilters": ["backend/**"],
-        "PathFilters": ["backend/**"],
+        "matcher": "run_command|write_file|edit_file|write_to_file|replace_file_content",
         "hooks": [
           {
             "type": "command",
             "command": "python hooks/backend_post_tool_audit.py",
-            "timeout": 15
+            "timeout": 30
           }
         ]
       }
@@ -45,9 +39,7 @@
   "frontend-safety-guard": {
     "PreToolUse": [
       {
-        "matcher": "run_command|write_to_file|replace_file_content",
-        "pathFilters": ["frontend/**"],
-        "PathFilters": ["frontend/**"],
+        "matcher": "run_command|write_file|edit_file|write_to_file|replace_file_content",
         "hooks": [
           {
             "type": "command",
@@ -61,8 +53,6 @@
   "frontend-architecture-reminder": {
     "PreInvocation": [
       {
-        "pathFilters": ["frontend/**"],
-        "PathFilters": ["frontend/**"],
         "type": "command",
         "command": "python hooks/frontend_architecture_reminder.py",
         "timeout": 10
@@ -72,14 +62,12 @@
   "frontend-post-tool-audit": {
     "PostToolUse": [
       {
-        "matcher": "run_command|write_to_file|replace_file_content",
-        "pathFilters": ["frontend/**"],
-        "PathFilters": ["frontend/**"],
+        "matcher": "run_command|write_file|edit_file|write_to_file|replace_file_content",
         "hooks": [
           {
             "type": "command",
             "command": "python hooks/frontend_post_tool_audit.py",
-            "timeout": 15
+            "timeout": 30
           }
         ]
       }

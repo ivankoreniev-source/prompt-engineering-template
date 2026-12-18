@@ -1,9 +1,7 @@
 ---
 description: Frontend TypeScript, React, and Styling Coding Standards
-globs: ["frontend/**"]
-pathFilters: ["frontend/**"]
-PathFilters: ["frontend/**"]
-paths: ["frontend/**"]
+trigger: glob
+globs: "frontend/**"
 ---
 
 # Frontend Coding Standards

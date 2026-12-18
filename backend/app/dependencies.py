@@ -7,7 +7,9 @@ from app.repositories.result_repository import ResultRepository
 from app.repositories.session_repository import SessionRepository
 from app.repositories.test_repository import TestRepository
 from app.repositories.user_repository import UserRepository
+from app.services.ai_service import AIService
 from app.services.auth_service import AuthService
+from app.services.gemini_client import GeminiClient
 from app.services.result_service import ResultService
 from app.services.test_service import TestService
 from app.utils.paths import get_data_dir
@@ -55,6 +57,23 @@ def get_result_service(
     test_repo: TestRepository = Depends(get_test_repository),
 ) -> ResultService:
     return ResultService(result_repo=result_repo, test_repo=test_repo)
+
+
+@lru_cache
+def get_gemini_client() -> GeminiClient:
+    return GeminiClient()
+
+
+def get_ai_service(
+    gemini_client: GeminiClient = Depends(get_gemini_client),
+    result_repo: ResultRepository = Depends(get_result_repository),
+    test_repo: TestRepository = Depends(get_test_repository),
+) -> AIService:
+    return AIService(
+        gemini_client=gemini_client,
+        result_repo=result_repo,
+        test_repo=test_repo,
+    )
 
 
 def get_current_user(

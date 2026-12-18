@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "@/store/store";
 import { navigate } from "@/store/slices/navigationSlice";
 import { useGetResultByIdQuery } from "@/store/api/resultsApi";
+import type { ExplainResultResponse } from "@/types/ai";
+import { AiResultAnalysisPanel } from "./AiResultAnalysisPanel";
 import {
   Card,
   CardContent,
@@ -29,6 +31,9 @@ import {
 export const ResultDetailPage: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
   const resultId = useSelector((state: RootState) => state.navigation.param);
+  const [aiAnalysis, setAiAnalysis] = useState<ExplainResultResponse | null>(
+    null
+  );
 
   const {
     data: result,
@@ -174,6 +179,13 @@ export const ResultDetailPage: React.FC = () => {
         </CardFooter>
       </Card>
 
+      {/* AI Diagnostic Analysis */}
+      <AiResultAnalysisPanel
+        resultId={result.id}
+        analysis={aiAnalysis}
+        onAnalysisComplete={setAiAnalysis}
+      />
+
       {/* Question by Question Detailed Review */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
@@ -271,6 +283,32 @@ export const ResultDetailPage: React.FC = () => {
                       </p>
                     </div>
                   )}
+
+                  {/* AI Question Explanation & Reasoning */}
+                  {(() => {
+                    const aiQ = aiAnalysis?.question_explanations.find(
+                      (item) => item.question_id === q.question_id
+                    );
+                    if (!aiQ) return null;
+                    return (
+                      <div className="rounded-lg bg-primary/5 border border-primary/20 p-3 text-xs space-y-1.5 mt-2">
+                        <div className="font-semibold text-primary">
+                          AI Tutor Explanation:
+                        </div>
+                        <p className="text-foreground leading-relaxed">
+                          {aiQ.explanation}
+                        </p>
+                        {aiQ.reasoning && (
+                          <p className="text-muted-foreground leading-relaxed border-t border-primary/10 pt-1.5">
+                            <span className="font-semibold text-foreground">
+                              Reasoning:{" "}
+                            </span>
+                            {aiQ.reasoning}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </CardContent>
               </Card>
             );

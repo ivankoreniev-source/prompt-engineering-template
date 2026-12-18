@@ -1,0 +1,591 @@
+{
+  "generated_at_utc": "2026-12-16T19:17:16+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite",
+  "generation": {
+    "v1_baseline": {
+      "summary": {
+        "total_cases": 8,
+        "schema_valid_rate": 1.0,
+        "count_accuracy": 1.0,
+        "type_adherence": 1.0,
+        "answer_integrity": 1.0,
+        "reasoning_presence": 1.0,
+        "keyword_coverage": 1.0,
+        "avg_latency_ms": 3519,
+        "judge_clarity": 5.0,
+        "judge_distractors": 4.12,
+        "judge_reasoning_depth": 3.5,
+        "judge_overall": 4.12
+      },
+      "cases": [
+        {
+          "case_id": "gen_01_python_mutability",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 3407,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The quiz is exemplary. It covers all required topics (mutability, sort vs sorted, shallow vs deep copy) with high technical accuracy. The distractors are well-crafted, targeting common misconceptions such as confusing assignment with copying, misunderstanding the return value of in-place methods, and misidentifying module namespaces. The reasoning provided for each question is clear and pedagogically sound."
+            }
+          }
+        },
+        {
+          "case_id": "gen_02_rest_http_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 3017,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 4,
+              "reasoning_depth_score": 3,
+              "overall_quality_score": 4,
+              "judge_reasoning": "The quiz is well-structured and accurately covers the requested topics in Ukrainian. It successfully addresses the distinction between 401/403 and PUT/PATCH. The distractors are plausible for a medium-difficulty level. However, the 'reasoning_depth_score' is a 3 because the provided reasoning in the JSON is somewhat generic and does not explicitly analyze why specific distractors (e.g., 202 Accepted or 400 Bad Request) were chosen to trap the user, nor does it deeply explore the specific misconceptions associated with those distractors."
+            }
+          }
+        },
+        {
+          "case_id": "gen_03_sql_joins",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 2478,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 4,
+              "reasoning_depth_score": 3,
+              "overall_quality_score": 4,
+              "judge_reasoning": "The quiz is clear, accurate, and adheres well to the beginner-level rubric. The distractors are plausible for a novice. However, the reasoning section is somewhat generic; it describes what the question tests rather than explaining why the specific distractors were chosen to target common misconceptions (e.g., why a student might confuse FULL OUTER with INNER). The structure is solid, but the reasoning depth could be improved by explicitly mapping distractors to specific student errors."
+            }
+          }
+        },
+        {
+          "case_id": "gen_04_prompt_eng_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 5996,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 4,
+              "reasoning_depth_score": 3,
+              "overall_quality_score": 4,
+              "judge_reasoning": "The quiz is clear, accurate, and adheres to the requested topics and keywords. The distractors are plausible for a medium-difficulty level, though they could be more challenging by focusing on common implementation pitfalls rather than just definitions. The reasoning is accurate but somewhat generic; it would benefit from explicitly identifying the specific misconception each distractor targets (e.g., confusing CoT with Few-Shot or JSON formatting). Overall, it is a solid, well-structured assessment."
+            }
+          }
+        },
+        {
+          "case_id": "gen_05_git_rebase_merge",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 2908,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 4,
+              "reasoning_depth_score": 3,
+              "overall_quality_score": 4,
+              "judge_reasoning": "The quiz is technically accurate and addresses the requested topics with high clarity. The distractors are plausible for a developer with intermediate knowledge. However, the reasoning depth score is a 3 because the provided per-question reasoning is somewhat generic and does not explicitly map the distractors to specific common developer misconceptions (e.g., why a student might incorrectly choose the 'garbage collection' option or the 'merge conflict' option). It meets the rubric requirements well but lacks the deep pedagogical analysis requested for a 5-star rating."
+            }
+          }
+        },
+        {
+          "case_id": "gen_06_async_python_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 4320,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 4,
+              "reasoning_depth_score": 4,
+              "overall_quality_score": 4,
+              "judge_reasoning": "The quiz is technically accurate and addresses the core concepts of asyncio well. The questions are challenging and appropriate for a 'hard' difficulty level. The distractors are plausible, though some could be made even more deceptive by referencing specific internal methods or common library pitfalls. The reasoning provided is clear, though it could be improved by explicitly mapping each distractor to a specific misconception (e.g., why a user might think 'await' automatically converts types). Overall, a very solid and professional contribution."
+            }
+          }
+        },
+        {
+          "case_id": "gen_07_security_auth",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 3212,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 4,
+              "reasoning_depth_score": 4,
+              "overall_quality_score": 4,
+              "judge_reasoning": "The quiz is technically accurate and covers the requested topics well. The questions are clear and avoid common misconceptions. The distractor quality is high, particularly in the hashing question. The reasoning is solid, though it could be improved by explicitly mapping the distractors to specific misconceptions (e.g., why a user might incorrectly choose GET for a preflight request). Overall, a very strong submission."
+            }
+          }
+        },
+        {
+          "case_id": "gen_08_algorithms_bigo_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 2814,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 4,
+              "reasoning_depth_score": 3,
+              "overall_quality_score": 4,
+              "judge_reasoning": "The quiz is clear, accurate, and adheres to the requested topics and keywords. The distractors are standard and appropriate for an 'easy' difficulty level. The reasoning provided in the metadata is accurate but lacks the requested depth; specifically, it does not explicitly analyze why the chosen distractors are effective at catching common misconceptions (e.g., confusing O(log n) with O(n) or O(n^2)). Despite the slightly generic reasoning, the content itself is exemplary for the target audience."
+            }
+          }
+        }
+      ]
+    },
+    "v2_cot_fewshot": {
+      "summary": {
+        "total_cases": 8,
+        "schema_valid_rate": 0.88,
+        "count_accuracy": 1.0,
+        "type_adherence": 1.0,
+        "answer_integrity": 1.0,
+        "reasoning_presence": 1.0,
+        "keyword_coverage": 1.0,
+        "avg_latency_ms": 4344,
+        "judge_clarity": 5.0,
+        "judge_distractors": 4.86,
+        "judge_reasoning_depth": 4.86,
+        "judge_overall": 4.86
+      },
+      "cases": [
+        {
+          "case_id": "gen_01_python_mutability",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 4073,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The quiz is exemplary. It accurately targets the core concepts of Python list mutability, in-place vs. functional operations, and reference semantics. The distractors are highly effective, specifically targeting common misconceptions like the behavior of the '+' operator versus 'extend()', and the limitations of shallow copies. The reasoning provided for each question is precise and demonstrates a deep understanding of Python's memory model."
+            }
+          }
+        },
+        {
+          "case_id": "gen_02_rest_http_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 4829,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The generated quiz is exemplary. It strictly adheres to the rubric, providing clear distinctions between 401/403 and PUT/PATCH. The distractors are well-crafted, targeting common misconceptions (e.g., confusing 200 with 201, or mixing up authentication vs. authorization). The reasoning provided for each question is deep, technically accurate, and directly addresses the pedagogical intent behind each distractor. The language is natural and professional Ukrainian."
+            }
+          }
+        },
+        {
+          "case_id": "gen_03_sql_joins",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 2908,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 4,
+              "reasoning_depth_score": 4,
+              "overall_quality_score": 4,
+              "judge_reasoning": "The quiz is clear, accurate, and adheres well to the beginner-friendly rubric. The distractors are logically sound and target common misconceptions (e.g., confusing NULL with 0 or empty strings). The reasoning is solid, though it could be improved by explicitly naming the specific misconception being tested for each distractor (e.g., 'confusing default schema values with join-generated NULLs'). The structure is professional and meets all task requirements."
+            }
+          }
+        },
+        {
+          "case_id": "gen_04_prompt_eng_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 5711,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The generated quiz is exemplary. It adheres strictly to the requested topics and keywords, maintains a consistent medium difficulty level, and provides high-quality distractors that target common conceptual overlaps (e.g., confusing CoT with Structured Outputs). The reasoning provided for each question is insightful and demonstrates a clear understanding of why specific distractors are effective. The structure is clean, professional, and fully compliant with the rubric."
+            }
+          }
+        },
+        {
+          "case_id": "gen_05_git_rebase_merge",
+          "status": "error",
+          "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "metrics": {
+            "schema_valid": false
+          }
+        },
+        {
+          "case_id": "gen_06_async_python_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 5387,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The quiz is exemplary. It accurately targets the core mechanics of asyncio (event loop lifecycle, non-blocking I/O, and task scheduling). The distractors are well-crafted, specifically targeting common misconceptions such as the 'magic' auto-creation of loops or the belief that Python automatically handles blocking calls. The reasoning provided for each question is technically precise and demonstrates a deep understanding of the Python concurrency model."
+            }
+          }
+        },
+        {
+          "case_id": "gen_07_security_auth",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 3412,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The quiz is exemplary. It accurately addresses the requested topics (JWT, hashing, CORS) and effectively targets common security misconceptions (e.g., confusing encoding with encryption, the role of HTTPS, and the nature of one-way hashing). The distractors are well-constructed, and the reasoning provided for each question is technically sound and demonstrates a deep understanding of the subject matter."
+            }
+          }
+        },
+        {
+          "case_id": "gen_08_algorithms_bigo_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "count_accuracy": 1.0,
+            "type_adherence": 1.0,
+            "answer_integrity": 1.0,
+            "reasoning_presence": 1.0,
+            "keyword_coverage": 1.0,
+            "latency_ms": 4092,
+            "judge": {
+              "clarity_score": 5,
+              "distractor_quality_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The generated quiz is exemplary. It adheres strictly to the requested topic and difficulty level. The distractors are pedagogically sound, targeting specific common misconceptions (e.g., confusing O(n) with O(log n) for search, or confusing Big-O growth rates with absolute time). The reasoning provided for each question is insightful and demonstrates a deep understanding of why students might choose incorrect answers. The structure is clean, valid, and follows the rubric perfectly."
+            }
+          }
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "v1_baseline": {
+      "summary": {
+        "total_cases": 6,
+        "schema_valid_rate": 1.0,
+        "question_coverage": 1.0,
+        "reasoning_presence": 1.0,
+        "focus_point_coverage": 1.0,
+        "avg_latency_ms": 3777,
+        "judge_clarity": 5.0,
+        "judge_diagnostic_accuracy": 5.0,
+        "judge_reasoning_depth": 4.17,
+        "judge_overall": 4.83
+      },
+      "cases": [
+        {
+          "case_id": "eval_01_python_misconceptions_en",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 1405,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 4,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The AI provided a highly accurate and clear diagnostic. It correctly identified the specific misconceptions (confusing in-place methods with return-value functions and misunderstanding function definition time). The study recommendations are actionable and directly address the identified gaps. It missed a slight opportunity to explicitly contrast 'mutable' vs 'immutable' in the context of the default argument question, but otherwise, the feedback is exemplary."
+            }
+          }
+        },
+        {
+          "case_id": "eval_02_http_status_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 2001,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The AI provided an exemplary diagnostic. It correctly identified the specific misconceptions (confusing authentication vs. authorization, and general success vs. specific resource creation), addressed all focus points, and provided clear, actionable study recommendations. The reasoning is precise and directly maps to the user's errors."
+            }
+          }
+        },
+        {
+          "case_id": "eval_03_perfect_score_en",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 6655,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 4,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The AI provided a clear and accurate assessment of the student's performance. While the student answered correctly, the AI still provided valuable context on why the answers were correct and offered relevant, actionable study recommendations for further learning. It effectively addressed all focus points."
+            }
+          }
+        },
+        {
+          "case_id": "eval_04_multiple_choice_partial_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 1558,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 4,
+              "overall_quality_score": 4,
+              "judge_reasoning": "The AI provides a clear and accurate diagnosis of the student's misconceptions regarding JWT structure and security. It correctly identifies why the user's choice was wrong and explains the role of the signature. While the reasoning is accurate, it could be slightly more granular in explaining the specific security risk of assuming Base64 encoding is encryption, but it remains highly effective and actionable."
+            }
+          }
+        },
+        {
+          "case_id": "eval_05_prompt_engineering_en",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 1978,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 4,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The AI provided a clear, accurate, and professional diagnostic. It correctly identified the student's conceptual gap regarding temperature settings and provided actionable study recommendations. The reasoning depth is high, though it could have been slightly more granular by explicitly linking the 'deterministic' requirement to the 'JSON' format in the explanation for q41."
+            }
+          }
+        },
+        {
+          "case_id": "eval_06_algorithms_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 9066,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 4,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The AI provided a highly accurate and clear diagnostic. It correctly identified the specific misconception (confusing binary search with linear search) and provided relevant study recommendations. The reasoning is sound and directly addresses the focus points. It is a very strong response, falling just short of a 5 in reasoning depth only because it could have explicitly linked the 'sorted' requirement of binary search to the efficiency gain more deeply."
+            }
+          }
+        }
+      ]
+    },
+    "v2_cot_fewshot": {
+      "summary": {
+        "total_cases": 6,
+        "schema_valid_rate": 0.83,
+        "question_coverage": 1.0,
+        "reasoning_presence": 1.0,
+        "focus_point_coverage": 1.0,
+        "avg_latency_ms": 4856,
+        "judge_clarity": 5.0,
+        "judge_diagnostic_accuracy": 5.0,
+        "judge_reasoning_depth": 5.0,
+        "judge_overall": 5.0
+      },
+      "cases": [
+        {
+          "case_id": "eval_01_python_misconceptions_en",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 2393,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The AI provided an exemplary diagnostic. It accurately identified the specific misconceptions (in-place vs. return values, and function definition time vs. call time), addressed all questions, covered the required focus points, and provided actionable, concrete study recommendations. The reasoning is precise and pedagogical."
+            }
+          }
+        },
+        {
+          "case_id": "eval_02_http_status_uk",
+          "status": "error",
+          "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "metrics": {
+            "schema_valid": false
+          }
+        },
+        {
+          "case_id": "eval_03_perfect_score_en",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 11857,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The AI provided a comprehensive and accurate evaluation. Even though the student answered all questions correctly, the AI went beyond simple confirmation by explaining the underlying logic (three-valued logic for NULLs and table precedence for JOINs) and provided relevant, actionable study recommendations to deepen the student's knowledge."
+            }
+          }
+        },
+        {
+          "case_id": "eval_04_multiple_choice_partial_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 2541,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The AI provided an exemplary diagnostic. It correctly identified the specific conceptual confusion (encoding vs. encryption), addressed all focus points (hashing, JWT structure, password security), and provided actionable, pedagogical recommendations. The explanation is precise, encouraging, and technically accurate."
+            }
+          }
+        },
+        {
+          "case_id": "eval_05_prompt_engineering_en",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 1882,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The AI provided a precise diagnostic that addressed all focus points. It correctly identified the student's misconception regarding temperature settings for deterministic tasks and provided clear, actionable study recommendations. The reasoning was logical, well-structured, and directly tied to the provided question data."
+            }
+          }
+        },
+        {
+          "case_id": "eval_06_algorithms_uk",
+          "status": "ok",
+          "metrics": {
+            "schema_valid": true,
+            "question_coverage": 1.0,
+            "reasoning_presence": 1.0,
+            "focus_point_coverage": 1.0,
+            "latency_ms": 5607,
+            "judge": {
+              "clarity_score": 5,
+              "diagnostic_accuracy_score": 5,
+              "reasoning_depth_score": 5,
+              "overall_quality_score": 5,
+              "judge_reasoning": "The AI provided an exemplary diagnostic. It correctly identified the student's misconception (confusing linear search with binary search), explained the 'divide and conquer' mechanism clearly, addressed all focus points (O(log n) and sorted array context), and provided highly relevant, actionable study recommendations that go beyond the immediate error."
+            }
+          }
+        }
+      ]
+    }
+  }
+}

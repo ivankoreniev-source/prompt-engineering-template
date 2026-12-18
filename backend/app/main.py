@@ -3,7 +3,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import auth, results, tests
+from app.routers import ai, auth, results, tests
 
 app = FastAPI(title="Test Platform (QuizCraft) Backend", version="1.0.0")
 
@@ -30,13 +30,14 @@ app.add_middleware(
 app.include_router(auth.router, prefix="/api")
 app.include_router(tests.router, prefix="/api")
 app.include_router(results.router, prefix="/api")
+app.include_router(ai.router, prefix="/api")
 
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "app": "QuizCraft"}
+    return {"status": "ok", "app": "QuizCraft", "version": "1.0.0"}
 
 
 @app.get("/api/health")
 def api_health() -> dict[str, str]:
-    return {"status": "ok", "app": "QuizCraft"}
+    return {"status": "ok", "app": "QuizCraft", "version": "1.0.0"}
